@@ -58,15 +58,15 @@ class _MyHomePageState extends State<MyHomePage> {
               Text(DateFormat().add_yM().format(_selected!)),
             TextButton(
               child: const Text('DEFAULT LOCALE'),
-              onPressed: () async => _onPressed(context: context),
+              onPressed: () => _onPressed(context: context),
             ),
             TextButton(
               child: const Text('BAHASA MALAYSIA'),
-              onPressed: () async => _onPressed(context: context, locale: 'ms'),
+              onPressed: () => _onPressed(context: context, locale: 'ms'),
             ),
             TextButton(
               child: const Text('اللغة العربية'),
-              onPressed: () async => _onPressed(context: context, locale: 'ar'),
+              onPressed: () => _onPressed(context: context, locale: 'ar'),
             ),
           ],
         ),
@@ -78,8 +78,8 @@ class _MyHomePageState extends State<MyHomePage> {
     required BuildContext context,
     String? locale,
   }) async {
-    final localeObj = locale != null ? Locale(locale) : null;
-    final selected = await showMonthYearPicker(
+    final Locale? localeObj = locale != null ? Locale(locale) : null;
+    final DateTime? selected = await showMonthYearPicker(
       context: context,
       initialDate: _selected ?? DateTime.now(),
       firstDate: DateTime(2019),

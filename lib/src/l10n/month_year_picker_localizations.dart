@@ -8,7 +8,10 @@ import 'package:intl/intl.dart' as intl;
 import 'month_year_picker_localizations_ar.dart';
 import 'month_year_picker_localizations_de.dart';
 import 'month_year_picker_localizations_en.dart';
+import 'month_year_picker_localizations_es.dart';
 import 'month_year_picker_localizations_fr.dart';
+import 'month_year_picker_localizations_gu.dart';
+import 'month_year_picker_localizations_hi.dart';
 import 'month_year_picker_localizations_id.dart';
 import 'month_year_picker_localizations_ja.dart';
 import 'month_year_picker_localizations_ko.dart';
@@ -72,13 +75,15 @@ import 'month_year_picker_localizations_zh.dart';
 /// property.
 abstract class MonthYearPickerLocalizations {
   MonthYearPickerLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static MonthYearPickerLocalizations of(BuildContext context) {
     return Localizations.of<MonthYearPickerLocalizations>(
-        context, MonthYearPickerLocalizations)!;
+      context,
+      MonthYearPickerLocalizations,
+    )!;
   }
 
   static const LocalizationsDelegate<MonthYearPickerLocalizations> delegate =
@@ -96,18 +101,21 @@ abstract class MonthYearPickerLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
     Locale('de'),
     Locale('en'),
+    Locale('es'),
     Locale('fr'),
+    Locale('gu'),
+    Locale('hi'),
     Locale('id'),
     Locale('ja'),
     Locale('ko'),
@@ -117,7 +125,7 @@ abstract class MonthYearPickerLocalizations {
     Locale('tr'),
     Locale('vi'),
     Locale('zh'),
-    Locale('zh', 'CH')
+    Locale('zh', 'CH'),
   ];
 
   /// No description provided for @helpText.
@@ -146,25 +154,29 @@ class _MonthYearPickerLocalizationsDelegate
   @override
   Future<MonthYearPickerLocalizations> load(Locale locale) {
     return SynchronousFuture<MonthYearPickerLocalizations>(
-        lookupMonthYearPickerLocalizations(locale));
+      lookupMonthYearPickerLocalizations(locale),
+    );
   }
 
   @override
   bool isSupported(Locale locale) => <String>[
-        'ar',
-        'de',
-        'en',
-        'fr',
-        'id',
-        'ja',
-        'ko',
-        'ms',
-        'pt',
-        'th',
-        'tr',
-        'vi',
-        'zh'
-      ].contains(locale.languageCode);
+    'ar',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'gu',
+    'hi',
+    'id',
+    'ja',
+    'ko',
+    'ms',
+    'pt',
+    'th',
+    'tr',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_MonthYearPickerLocalizationsDelegate old) => false;
@@ -173,6 +185,30 @@ class _MonthYearPickerLocalizationsDelegate
 MonthYearPickerLocalizations lookupMonthYearPickerLocalizations(Locale locale) {
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
+    case 'es':
+      {
+        switch (locale.countryCode) {
+          case 'MX':
+            return MonthYearPickerLocalizationsEsMx();
+        }
+        break;
+      }
+    case 'gu':
+      {
+        switch (locale.countryCode) {
+          case 'IN':
+            return MonthYearPickerLocalizationsGuIn();
+        }
+        break;
+      }
+    case 'hi':
+      {
+        switch (locale.countryCode) {
+          case 'IN':
+            return MonthYearPickerLocalizationsHiIn();
+        }
+        break;
+      }
     case 'zh':
       {
         switch (locale.countryCode) {
@@ -191,8 +227,14 @@ MonthYearPickerLocalizations lookupMonthYearPickerLocalizations(Locale locale) {
       return MonthYearPickerLocalizationsDe();
     case 'en':
       return MonthYearPickerLocalizationsEn();
+    case 'es':
+      return MonthYearPickerLocalizationsEs();
     case 'fr':
       return MonthYearPickerLocalizationsFr();
+    case 'gu':
+      return MonthYearPickerLocalizationsGu();
+    case 'hi':
+      return MonthYearPickerLocalizationsHi();
     case 'id':
       return MonthYearPickerLocalizationsId();
     case 'ja':
@@ -214,8 +256,9 @@ MonthYearPickerLocalizations lookupMonthYearPickerLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'MonthYearPickerLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'MonthYearPickerLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }
