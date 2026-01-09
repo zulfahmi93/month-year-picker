@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:month_year_picker/month_year_picker.dart';
 
@@ -9,8 +10,8 @@ void main() {
 class ExampleApp extends StatelessWidget {
   // ------------------------------- CONSTRUCTORS ------------------------------
   const ExampleApp({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   // --------------------------------- METHODS ---------------------------------
   @override
@@ -18,6 +19,11 @@ class ExampleApp extends StatelessWidget {
     return const MaterialApp(
       title: 'Month Year Picker Example',
       home: MyHomePage(),
+      localizationsDelegates: [
+        GlobalWidgetsLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        MonthYearPickerLocalizations.delegate,
+      ],
     );
   }
 }
@@ -25,8 +31,8 @@ class ExampleApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   // ------------------------------- CONSTRUCTORS ------------------------------
   const MyHomePage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   // --------------------------------- METHODS ---------------------------------
   @override
@@ -72,12 +78,12 @@ class _MyHomePageState extends State<MyHomePage> {
     required BuildContext context,
     String? locale,
   }) async {
-    final localeObj = locale != null ? Locale(locale) : null;
-    final selected = await showMonthYearPicker(
+    final Locale? localeObj = locale != null ? Locale(locale) : null;
+    final DateTime? selected = await showMonthYearPicker(
       context: context,
       initialDate: _selected ?? DateTime.now(),
       firstDate: DateTime(2019),
-      lastDate: DateTime(2026),
+      lastDate: DateTime(2030),
       locale: localeObj,
     );
     // final selected = await showDatePicker(
