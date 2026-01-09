@@ -8,7 +8,7 @@ class MonthYearPickerLocalizationsEs extends MonthYearPickerLocalizations {
   String get helpText => 'SELECCIONAR MES/AÑO';
 
   @override
-  String get okButtonLabel => 'ACEPTAR';
+  String get okButtonLabel => 'OK';
 
   @override
   String get cancelButtonLabel => 'CANCELAR';
