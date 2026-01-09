@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide YearPicker;
 
+import 'l10n/month_year_picker_localizations.dart';
 import 'pickers.dart';
 import 'utils.dart';
 
 // ################################# CONSTANTS #################################
-const _portraitDialogSize = Size(320.0, 464.0);
+const _portraitDialogSize = Size(320.0, 480.0);
 const _landscapeDialogSize = Size(496.0, 344.0);
 const _dialogSizeAnimationDuration = Duration(milliseconds: 200);
 const _datePickerHeaderLandscapeWidth = 192.0;
@@ -23,9 +24,6 @@ Future<DateTime?> showMonthYearPicker({
   required DateTime firstDate,
   required DateTime lastDate,
   SelectableMonthYearPredicate? selectableMonthYearPredicate,
-  String? helpText,
-  String? cancelText,
-  String? confirmText,
   Locale? locale,
   bool useRootNavigator = true,
   RouteSettings? routeSettings,
@@ -66,9 +64,6 @@ Future<DateTime?> showMonthYearPicker({
     initialDate: initialDate,
     firstDate: firstDate,
     lastDate: lastDate,
-    helpText: helpText,
-    cancelText: cancelText,
-    confirmText: confirmText,
     initialMonthYearPickerMode: initialMonthYearPickerMode,
     selectableMonthYearPredicate: selectableMonthYearPredicate,
   );
@@ -111,9 +106,6 @@ class MonthYearPickerDialog extends StatefulWidget {
     required this.firstDate,
     required this.lastDate,
     required this.initialMonthYearPickerMode,
-    this.helpText,
-    this.cancelText,
-    this.confirmText,
     this.selectableMonthYearPredicate,
   });
 
@@ -121,9 +113,6 @@ class MonthYearPickerDialog extends StatefulWidget {
   final DateTime initialDate;
   final DateTime firstDate;
   final DateTime lastDate;
-  final String? helpText;
-  final String? cancelText;
-  final String? confirmText;
   final MonthYearPickerMode initialMonthYearPickerMode;
   final SelectableMonthYearPredicate? selectableMonthYearPredicate;
 
@@ -191,6 +180,7 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
   @override
   Widget build(BuildContext context) {
     final materialLocalizations = MaterialLocalizations.of(context);
+    final localizations = MonthYearPickerLocalizations.of(context);
     final media = MediaQuery.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -218,11 +208,11 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
         children: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(widget.cancelText ?? 'Cancel'),
+            child: Text(localizations.cancelButtonLabel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, _selectedDate),
-            child: Text(widget.confirmText ?? 'OK'),
+            child: Text(localizations.okButtonLabel),
           ),
         ],
       ),
@@ -230,7 +220,7 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
 
     final semanticText = materialLocalizations.formatMonthYear(_selectedDate);
     final header = _Header(
-      helpText: widget.helpText ?? 'Select Month / Year',
+      helpText: localizations.helpText,
       titleText: dateText,
       titleSemanticsLabel: semanticText,
       titleStyle: dateStyle,
@@ -241,12 +231,11 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
       children: [
         TextButton(
           style: TextButton.styleFrom(
-            foregroundColor: Theme.of(context).textTheme.bodySmall?.color,
             padding: const EdgeInsetsDirectional.fromSTEB(
+              32.0,
               24.0,
-              16.0,
+              8.0,
               24.0,
-              16.0,
             ),
             foregroundColor: Theme.of(context).textTheme.bodySmall?.color,
           ),
@@ -268,7 +257,7 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
           },
         ),
         PositionedDirectional(
-          end: 8,
+          end: 0.0,
           top: 0.0,
           bottom: 0.0,
           child: Row(
@@ -279,7 +268,6 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
                       ? Icons.keyboard_arrow_right
                       : Icons.keyboard_arrow_left,
                 ),
-                splashRadius: 24,
                 onPressed: _canGoPrevious ? _goToPreviousPage : null,
               ),
               IconButton(
@@ -288,17 +276,23 @@ class _MonthYearPickerDialogState extends State<MonthYearPickerDialog> {
                       ? Icons.keyboard_arrow_left
                       : Icons.keyboard_arrow_right,
                 ),
-                splashRadius: 24,
                 onPressed: _canGoNext ? _goToNextPage : null,
               ),
             ],
           ),
         ),
+        const SizedBox(width: 12.0),
       ],
     );
 
     final picker = LayoutBuilder(
       builder: (context, constraints) {
+        final pickerMaxWidth =
+            _landscapeDialogSize.width - _datePickerHeaderLandscapeWidth;
+        final width = constraints.maxHeight < pickerMaxWidth
+            ? constraints.maxHeight / 3.0 * 4.0
+            : null;
+
         return Stack(
           children: [
             AnimatedPositioned(
@@ -507,7 +501,7 @@ class _Header extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsetsDirectional.only(
                 start: 24.0,
-                end: 24.0,
+                end: 12.0,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -529,14 +523,14 @@ class _Header extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 24.0),
+                const SizedBox(height: 16.0),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: _headerPaddingLandscape,
                   ),
                   child: help,
                 ),
-                const SizedBox(height: 48.0),
+                const SizedBox(height: 56.0),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(

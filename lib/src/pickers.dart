@@ -127,24 +127,22 @@ class MonthPickerState extends State<MonthPicker> {
   }
 
   Widget _buildItem(final BuildContext context, final int page) {
-    return ScrollConfiguration(
-      behavior: const ScrollBehavior().copyWith(overscroll: false),
-      child: GridView.count(
-        padding: const EdgeInsets.all(8.0),
-        crossAxisCount: 4,
-        children: [
-          for (var i = 0; i < 12; i++)
-            _MonthButton(
-              page: page,
-              index: i,
-              firstDate: widget.firstDate,
-              lastDate: widget.lastDate,
-              selectedDate: widget.selectedDate,
-              onMonthSelected: widget.onMonthSelected,
-              selectableMonthYearPredicate: widget.selectableMonthYearPredicate,
-            ),
-        ],
-      ),
+    return GridView.count(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(8.0),
+      crossAxisCount: 4,
+      children: [
+        for (var i = 0; i < 12; i++)
+          _MonthButton(
+            page: page,
+            index: i,
+            firstDate: widget.firstDate,
+            lastDate: widget.lastDate,
+            selectedDate: widget.selectedDate,
+            onMonthSelected: widget.onMonthSelected,
+            selectableMonthYearPredicate: widget.selectableMonthYearPredicate,
+          ),
+      ],
     );
   }
 
@@ -283,24 +281,22 @@ class YearPickerState extends State<YearPicker> {
   }
 
   Widget _buildItem(final BuildContext context, final int page) {
-    return ScrollConfiguration(
-      behavior: const ScrollBehavior().copyWith(overscroll: false),
-      child: GridView.count(
-        padding: const EdgeInsets.all(8.0),
-        crossAxisCount: 4,
-        children: [
-          for (var i = 0; i < 12; i++)
-            _YearButton(
-              page: page,
-              index: i,
-              firstDate: widget.firstDate,
-              lastDate: widget.lastDate,
-              selectedDate: widget.selectedDate,
-              onYearSelected: widget.onYearSelected,
-              selectableMonthYearPredicate: widget.selectableMonthYearPredicate,
-            ),
-        ],
-      ),
+    return GridView.count(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(8.0),
+      crossAxisCount: 4,
+      children: [
+        for (var i = 0; i < 12; i++)
+          _YearButton(
+            page: page,
+            index: i,
+            firstDate: widget.firstDate,
+            lastDate: widget.lastDate,
+            selectedDate: widget.selectedDate,
+            onYearSelected: widget.onYearSelected,
+            selectableMonthYearPredicate: widget.selectableMonthYearPredicate,
+          ),
+      ],
     );
   }
 
@@ -469,19 +465,17 @@ class _Button extends StatelessWidget {
   // --------------------------------- METHODS ---------------------------------
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final buttonBackground = isSelected ? colorScheme.primary : null;
+    final colorScheme = Theme.of(context).colorScheme;
+    final buttonBackground = isSelected ? colorScheme.secondary : null;
     final buttonText = isSelected
-        ? colorScheme.onPrimary
+        ? colorScheme.onSecondary
         : isHighlighted
-            ? colorScheme.primary
+            ? colorScheme.secondary
             : colorScheme.onSurface;
 
     return TextButton(
       onPressed: isEnabled ? onPressed : null,
       style: TextButton.styleFrom(
-        foregroundColor: buttonText,
         backgroundColor: buttonBackground,
         foregroundColor: buttonText,
         disabledForegroundColor: buttonText,
