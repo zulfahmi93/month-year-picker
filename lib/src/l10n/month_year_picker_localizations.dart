@@ -8,7 +8,10 @@ import 'package:intl/intl.dart' as intl;
 import 'month_year_picker_localizations_ar.dart';
 import 'month_year_picker_localizations_de.dart';
 import 'month_year_picker_localizations_en.dart';
+import 'month_year_picker_localizations_es.dart';
 import 'month_year_picker_localizations_fr.dart';
+import 'month_year_picker_localizations_gu.dart';
+import 'month_year_picker_localizations_hi.dart';
 import 'month_year_picker_localizations_id.dart';
 import 'month_year_picker_localizations_ja.dart';
 import 'month_year_picker_localizations_ko.dart';
@@ -109,7 +112,13 @@ abstract class MonthYearPickerLocalizations {
     Locale('ar'),
     Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('es', 'MX'),
     Locale('fr'),
+    Locale('gu'),
+    Locale('gu', 'IN'),
+    Locale('hi'),
+    Locale('hi', 'IN'),
     Locale('id'),
     Locale('ja'),
     Locale('ko'),
@@ -157,7 +166,10 @@ class _MonthYearPickerLocalizationsDelegate
     'ar',
     'de',
     'en',
+    'es',
     'fr',
+    'gu',
+    'hi',
     'id',
     'ja',
     'ko',
@@ -176,6 +188,30 @@ class _MonthYearPickerLocalizationsDelegate
 MonthYearPickerLocalizations lookupMonthYearPickerLocalizations(Locale locale) {
   // Lookup logic when language+country codes are specified.
   switch (locale.languageCode) {
+    case 'es':
+      {
+        switch (locale.countryCode) {
+          case 'MX':
+            return MonthYearPickerLocalizationsEsMx();
+        }
+        break;
+      }
+    case 'gu':
+      {
+        switch (locale.countryCode) {
+          case 'IN':
+            return MonthYearPickerLocalizationsGuIn();
+        }
+        break;
+      }
+    case 'hi':
+      {
+        switch (locale.countryCode) {
+          case 'IN':
+            return MonthYearPickerLocalizationsHiIn();
+        }
+        break;
+      }
     case 'zh':
       {
         switch (locale.countryCode) {
@@ -194,8 +230,14 @@ MonthYearPickerLocalizations lookupMonthYearPickerLocalizations(Locale locale) {
       return MonthYearPickerLocalizationsDe();
     case 'en':
       return MonthYearPickerLocalizationsEn();
+    case 'es':
+      return MonthYearPickerLocalizationsEs();
     case 'fr':
       return MonthYearPickerLocalizationsFr();
+    case 'gu':
+      return MonthYearPickerLocalizationsGu();
+    case 'hi':
+      return MonthYearPickerLocalizationsHi();
     case 'id':
       return MonthYearPickerLocalizationsId();
     case 'ja':
